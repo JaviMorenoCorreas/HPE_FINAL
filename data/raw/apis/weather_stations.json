@@ -1,0 +1,16 @@
+{
+    "stations": [
+        {
+            "id": "st-north",
+            "name": "Aruba North Coast Station",
+            "latitude": 12.6,
+            "longitude": -70.05
+        },
+        {
+            "id": "st-airport",
+            "name": "Queen Beatrix Intl Airport",
+            "latitude": 12.5014,
+            "longitude": -70.0084
+        }
+    ]
+}

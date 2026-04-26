@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nexora | Ciudadano</title>
+  <link rel="stylesheet" href="assets/chat_views.css" />
+</head>
+<body>
+  <main class="chat-page">
+    <section class="chat-card">
+      <h1>Chat ciudadano</h1>
+      <p>Reporta una emergencia por texto o voz.</p>
+
+      <div id="chatbot-messages" class="chat-messages"></div>
+
+      <div class="chat-input">
+        <input id="chatbot-text" type="text" placeholder="Ej: Hay humo en Oranjestad" />
+        <button id="chatbot-voice" type="button">Hablar</button>
+        <button id="chatbot-send" type="button">Enviar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/citizen_chat.js"></script>
+</body>
+</html>

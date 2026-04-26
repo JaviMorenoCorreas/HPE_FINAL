@@ -1,0 +1,82 @@
+gasolinera_id,nombre,lat,lon
+G1,Repsol - Calle Alcalá 339,40.437458,-3.628166
+G2,Cepsa - Paseo de la Castellana 278,40.478623,-3.688262
+G3,BP - Avenida de América 7,40.438104,-3.676686
+G4,Repsol - Calle Embajadores 278,40.378978,-3.699319
+G5,Cepsa - Avenida de Andalucía 128,40.370859,-3.692887
+G6,Repsol - Calle Bravo Murillo 234,40.461241,-3.703790
+G7,BP - Avenida del Mediterráneo 40,40.407211,-3.669046
+G8,Repsol - Calle Arturo Soria 125,40.456995,-3.653754
+G9,Cepsa - Avenida de los Poblados 145,40.381428,-3.760104
+G10,Repsol - M-30 Salida 11 (Méndez Álvaro),40.394215,-3.682786
+G11,BP - Calle Princesa 89,40.435684,-3.716893
+G12,Repsol - Calle Cea Bermúdez 65,40.438963,-3.707448
+G13,Cepsa - Avenida de la Ilustración 28,40.483912,-3.720304
+G14,Repsol - Calle Joaquín Costa 41,40.441741,-3.692115
+G15,BP - Calle Alcalá 510,40.449821,-3.610329
+G16,Cepsa - Avenida de Entrevías 75,40.381822,-3.665904
+G17,Repsol - Calle General Ricardos 198,40.390551,-3.731964
+G18,BP - Avenida de Córdoba 21,40.382903,-3.695612
+G19,Cepsa - Calle López de Hoyos 143,40.456702,-3.671843
+G20,Repsol - Avenida del Planetario 3,40.392886,-3.682013
+G21,BP - Avenida de los Andes 25,40.469128,-3.630421
+G22,Repsol - Calle Fuencarral 146,40.430976,-3.701569
+G23,Cepsa - Calle Alcalá 728,40.448503,-3.580911
+G24,Repsol - Avenida de Daroca 320,40.418911,-3.631442
+G25,BP - Calle Antonio López 109,40.392041,-3.705186
+G26,Cepsa - Calle Sinesio Delgado 44,40.469312,-3.711508
+G27,Repsol - Avenida de Machupichu 12,40.463287,-3.635172
+G28,BP - Calle Virgen del Puerto 55,40.414732,-3.725644
+G29,Cepsa - Avenida de los Poblados 58,40.379742,-3.745991
+G30,Repsol - Calle Alcalá 652,40.444672,-3.599827
+gasolinera_id,nombre,lat,lon
+G31,Repsol - Avenida de la Albufera 321,40.395821,-3.657214
+G32,Cepsa - Calle Alcalá 588,40.445902,-3.602311
+G33,BP - Avenida de Manoteras 30,40.482610,-3.664501
+G34,Repsol - Paseo de Extremadura 210,40.405872,-3.742815
+G35,Cepsa - Avenida de Burgos 87,40.481942,-3.676123
+G36,BP - Calle O'Donnell 67,40.421511,-3.667045
+G37,Repsol - Avenida de la Paz 14,40.445128,-3.669219
+G38,Cepsa - Calle Alberto Aguilera 18,40.429218,-3.708002
+G39,BP - Calle Doctor Esquerdo 189,40.418982,-3.669741
+G40,Repsol - Avenida de América 115,40.438921,-3.664210
+G41,Cepsa - Avenida de Logroño 215,40.468552,-3.580443
+G42,BP - Calle Alcalá 402,40.437205,-3.633210
+G43,Repsol - Avenida de Moratalaz 125,40.407811,-3.646017
+G44,Cepsa - Calle Vallecas 92,40.396712,-3.669821
+G45,BP - Avenida del Cardenal Herrera Oria 252,40.488031,-3.714208
+G46,Repsol - Avenida de la Aviación 64,40.382911,-3.782115
+G47,Cepsa - Calle Antonio Machado 46,40.463514,-3.725144
+G48,BP - Avenida de Arcentales 45,40.428901,-3.612421
+G49,Repsol - Calle Alcalá 272,40.430117,-3.655901
+G50,Cepsa - Avenida de Valladolid 81,40.424711,-3.739025
+G51,BP - Calle Marcelo Usera 101,40.389421,-3.704518
+G52,Repsol - Avenida de Rafaela Ybarra 15,40.381941,-3.701412
+G53,Cepsa - Calle de Toledo 171,40.408812,-3.712042
+G54,BP - Avenida de la Ilustración 110,40.482441,-3.724019
+G55,Repsol - Calle Bravo Murillo 356,40.468502,-3.704510
+G56,Cepsa - Avenida de los Rosales 92,40.353912,-3.696311
+G57,BP - Avenida de Canillejas a Vicálvaro 76,40.426842,-3.620994
+G58,Repsol - Calle Santa Engracia 148,40.438002,-3.701928
+G59,Cepsa - Calle Hortaleza 88,40.425312,-3.699212
+G60,BP - Paseo de Santa María de la Cabeza 112,40.396712,-3.704118
+G61,Repsol - Avenida de Aragon 344,40.451028,-3.575214
+G62,Cepsa - Calle Alcalá 375,40.435021,-3.641772
+G63,BP - Avenida de los Poblados 210,40.382011,-3.763210
+G64,Repsol - Calle Arturo Soria 310,40.472218,-3.655219
+G65,Cepsa - Avenida de Monforte de Lemos 155,40.482901,-3.710901
+G66,BP - Calle General Yagüe 18,40.456210,-3.695015
+G67,Repsol - Paseo de la Castellana 198,40.458412,-3.691032
+G68,Cepsa - Avenida de Andalucía 256,40.364291,-3.689214
+G69,BP - Avenida de Entrevías 148,40.375512,-3.664201
+G70,Repsol - Calle Alcalá 421,40.437742,-3.629481
+G71,Cepsa - Avenida de Daroca 415,40.417512,-3.620219
+G72,BP - Calle Sinesio Delgado 88,40.468122,-3.708811
+G73,Repsol - Avenida de la Peseta 67,40.365942,-3.756214
+G74,Cepsa - Calle López de Hoyos 256,40.467012,-3.662481
+G75,BP - Avenida del Mediterráneo 79,40.407811,-3.661912
+G76,Repsol - Avenida de Manzanares 122,40.401522,-3.719012
+G77,Cepsa - Paseo de Extremadura 320,40.406902,-3.753112
+G78,BP - Calle Alcalá 725,40.448811,-3.579821
+G79,Repsol - Avenida de la Albufera 512,40.389211,-3.650901
+G80,Cepsa - Avenida de Burgos 142,40.486411,-3.674312

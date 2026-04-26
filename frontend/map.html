@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>NEXORA – Intelligent Emergency Operations Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="./assets/styles.css?v=999" />
+
+  <script src="assets/auth.js"></script>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>NEXORA</span>
+      <span class="brand-sub">Intelligent Emergency Operations Platform<span id="role-label"></span></span>
+    </div>
+
+    <div class="actions">
+      <button id="btn-dashboard" class="btn-ghost" type="button" onclick="goDashboard()">
+        Dashboard
+      </button>
+
+      <button id="btn-security" class="btn-ghost" type="button" onclick="goSecurity()">
+        Seguridad
+      </button>
+
+      <!-- NUEVO: Auto incidencias ON/OFF -->
+      <button id="btn-auto-incidents" class="btn-ghost" type="button"
+        title="Activar o desactivar incidencias automáticas">
+        Auto incidencias: OFF
+      </button>
+
+      <button id="btn-extreme-incident" class="btn-primary" type="button"
+        title="Generar incidencia extrema (simulacion)">
+        Incidencia extrema
+      </button>
+
+      <button id="btn-incidents-toggle" class="btn-incidents" type="button" title="Mostrar u ocultar incidencias">
+        Ver Incidencias
+      </button>
+
+      <button class="btn-ghost" type="button" onclick="goLogin()">
+        Inicio de sesión
+      </button>
+
+      <button class="btn-ghost" type="button" onclick="window.location.href='../kafka/frontend/mapa_kafka.html'">
+        Mapa Kafka
+      </button>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- Panel crear incidencia -->
+  <div id="inc-panel" class="inc-panel hidden">
+    <div class="inc-header">
+      <div class="inc-title">Crear incidencia</div>
+      <button id="inc-close" class="inc-close" type="button" aria-label="Cerrar">x</button>
+    </div>
+
+    <div class="inc-body">
+      <div class="field">
+        <label>Tipo</label>
+        <select id="inc-tipo">
+          <option value="incendio">Incendio</option>
+          <option value="accidente">Accidente</option>
+          <option value="inundacion">Inundación</option>
+          <option value="rescate">Rescate</option>
+          <option value="otros">Otros</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Prioridad</label>
+        <select id="inc-prioridad">
+          <option value="baja">Baja</option>
+          <option value="media" selected>Media</option>
+          <option value="alta">Alta</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Descripción</label>
+        <textarea id="inc-desc" rows="3" placeholder="Describe la incidencia..."></textarea>
+      </div>
+
+      <div class="hint" id="inc-hint">
+        Haz click en el mapa para elegir la ubicación.
+      </div>
+
+      <div class="inc-actions">
+        <button id="inc-cancel" type="button">Cancelar</button>
+        <button id="inc-continue" type="button">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel incidencias activas -->
+  <aside id="incidents-panel" class="right-panel collapsed" aria-label="Incidencias activas">
+    <div class="inc-resize-handle" id="inc-resize-handle" title="Arrastra para ajustar ancho"></div>
+
+    <div class="right-panel-header">
+      <h3>Incidencias</h3>
+      <div class="panel-header-actions">
+        <span class="badge" id="inc-count">0</span>
+        <button class="panel-toggle" id="btn-add-incident" type="button" title="Añadir incidencia">
+          Añadir
+        </button>
+        <button id="btn-clear" class="panel-toggle" type="button">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="right-panel-body" id="inc-list">
+      <div class="inc-empty">No hay incidencias activas.</div>
+    </div>
+  </aside>
+
+  <!-- Info card -->
+  <div id="info-card" class="info-card hidden">
+    <div class="info-card-header tipo-camion">
+      <h3 id="info-card-title">Info</h3>
+      <button id="info-card-close" class="info-card-close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div id="info-card-body" class="info-card-body"></div>
+    <div class="info-card-footer">
+      <button id="btn-delete-incident" class="btn-danger" type="button" style="display:none;">
+        Eliminar incidencia
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+
+</html>

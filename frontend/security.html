@@ -1,0 +1,231 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>NEXORA – Security & Audit Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/security.css">
+  <link rel="stylesheet" href="./assets/security.css?v=999">
+
+  <script src="assets/auth.js"></script>
+</head>
+
+<body class="security-body">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>NEXORA</span>
+      <span class="brand-sub">Security & Audit Control<span id="role-label"></span></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn-ghost" onclick="goMap()">Mapa</button>
+      <button class="btn-ghost" onclick="goDashboard()">Dashboard</button>
+      <button class="btn-ghost" onclick="goLogin()">Inicio de sesión</button>
+      <button class="btn-ghost" onclick="window.location.href='../kafka/frontend/mapa_kafka.html'">
+        Mapa Kafka
+      </button>
+    </div>
+  </div>
+
+  <main class="security-layout">
+
+    <section class="security-main">
+
+      <section class="security-kpis">
+        <div class="security-kpi-card">
+          <div class="security-kpi-title">Activas</div>
+          <div id="metric-active" class="security-kpi-value">0</div>
+        </div>
+
+        <div class="security-kpi-card">
+          <div class="security-kpi-title">High</div>
+          <div id="metric-high" class="security-kpi-value">0</div>
+        </div>
+
+        <div class="security-kpi-card">
+          <div class="security-kpi-title">Medium</div>
+          <div id="metric-medium" class="security-kpi-value">0</div>
+        </div>
+
+        <div class="security-kpi-card">
+          <div class="security-kpi-title">Total</div>
+          <div id="metric-total" class="security-kpi-value">0</div>
+        </div>
+      </section>
+
+      <section class="security-panels">
+        <div class="security-panel">
+          <div class="security-panel-header">
+            <div>
+              <h3>Eventos de Seguridad</h3>
+              <span class="security-panel-subtitle">
+                Detección, revisión y resolución de anomalías
+              </span>
+            </div>
+          </div>
+
+          <div id="security-events" class="security-list">
+            Cargando...
+          </div>
+        </div>
+
+        <div class="security-panel">
+          <div class="security-panel-header security-panel-header-split">
+            <div>
+              <h3>Auditoría</h3>
+              <span class="security-panel-subtitle">
+                Trazabilidad operativa y verificación de integridad
+              </span>
+            </div>
+
+            <div id="audit-verify-status" class="audit-verify-inline">
+              Verificando...
+            </div>
+          </div>
+
+          <div id="audit-events" class="security-list">
+            Cargando...
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <aside class="security-sidebar">
+      <div class="security-sidebar-card">
+        <div class="security-sidebar-header">
+          <h3>Acciones</h3>
+        </div>
+
+        <div class="security-sidebar-actions">
+          <button class="btn-primary" id="btn-open-security-sim" type="button">
+            Simular evento
+          </button>
+
+          <button class="btn-ghost" onclick="simulateQuick('gps')" type="button">
+            GPS Hack rápido
+          </button>
+
+          <button class="btn-ghost" onclick="simulateQuick('rate')" type="button">
+            Flood rápido
+          </button>
+
+          <button class="btn-ghost" onclick="loadAll()" type="button">
+            Actualizar
+          </button>
+        </div>
+      </div>
+
+      <div class="security-sidebar-card">
+        <div class="security-sidebar-header">
+          <h3>Filtro</h3>
+        </div>
+
+        <div class="security-sidebar-actions">
+          <button class="btn-ghost is-active" type="button" data-security-filter="all">
+            Todos
+          </button>
+
+          <button class="btn-ghost" type="button" data-security-filter="active">
+            Active
+          </button>
+
+          <button class="btn-ghost" type="button" data-security-filter="reviewed">
+            Reviewed
+          </button>
+
+          <button class="btn-ghost" type="button" data-security-filter="resolved">
+            Resolved
+          </button>
+
+          <button class="btn-ghost" type="button" data-security-filter="archived">
+            Archived
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <div id="sec-sim-panel" class="sec-sim-panel hidden">
+    <div class="sec-sim-header">
+      <div class="sec-sim-title">Simular evento de seguridad</div>
+      <button id="sec-sim-close" class="sec-sim-close" type="button" aria-label="Cerrar">x</button>
+    </div>
+
+    <div class="sec-sim-body">
+      <div class="field">
+        <label>Tipo de evento</label>
+        <select id="sec-event-type">
+          <option value="telemetry_gps_anomaly">GPS anomaly</option>
+          <option value="rate_limit_alert">Rate limit alert</option>
+          <option value="unknown_device_alert">Unknown device</option>
+          <option value="timestamp_anomaly">Timestamp anomaly</option>
+          <option value="resource_integrity_alert">Resource integrity</option>
+          <option value="invalid_geospatial_point">Invalid geospatial point</option>
+          <option value="external_telemetry_blocked">External telemetry blocked</option>
+          <option value="generic_security_event">Generic security event</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Severidad</label>
+        <select id="sec-severity">
+          <option value="LOW">LOW</option>
+          <option value="MEDIUM" selected>MEDIUM</option>
+          <option value="HIGH">HIGH</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Camión afectado</label>
+        <input id="sec-camion-id" type="text" placeholder="Ej: C14 o truck_01">
+      </div>
+
+      <div class="field">
+        <label>Origen</label>
+        <select id="sec-source">
+          <option value="simulation" selected>simulation</option>
+          <option value="telemetry_api">telemetry_api</option>
+          <option value="websocket">websocket</option>
+          <option value="frontend">frontend</option>
+          <option value="iot_gateway">iot_gateway</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Incidencia asociada</label>
+        <input id="sec-incidencia-id" type="text" placeholder="Ej: INC_001">
+      </div>
+
+      <div class="field">
+        <label>Descripción</label>
+        <textarea id="sec-description" rows="3" placeholder="Describe el evento de seguridad..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Detalles técnicos</label>
+        <textarea id="sec-raw-payload" rows="4" placeholder='Ej: {"requests_in_5s": 25}'></textarea>
+      </div>
+
+      <div class="hint" id="sec-sim-hint">
+        Genera eventos simulados y comprueba su trazabilidad en auditoría.
+      </div>
+
+      <div class="sec-sim-actions">
+        <button id="sec-sim-cancel" type="button">Cancelar</button>
+        <button id="sec-sim-submit" type="button">Crear evento</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/security.js"></script>
+
+</body>
+
+</html>

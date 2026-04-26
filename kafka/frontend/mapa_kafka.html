@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <title>NEXORA - Mapa Kafka Aruba</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>NEXORA</span>
+      <span class="brand-sub">Mapa independiente con Kafka</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn-ghost" onclick="window.location.href='../../frontend/map.html'">
+        Mapa principal
+      </button>
+
+      <button class="btn-ghost" onclick="window.location.href='../../frontend/dashboard.html'">
+        Dashboard
+      </button>
+
+      <button class="btn-ghost" onclick="window.location.href='../../frontend/security.html'">
+        Seguridad
+      </button>
+
+      <button id="btn-incidents-toggle" class="btn-incidents">
+        Ver eventos Kafka
+      </button>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <aside id="incidents-panel" class="right-panel collapsed" aria-label="Eventos Kafka activos">
+    <div class="right-panel-header">
+      <h3>Eventos Kafka</h3>
+      <div class="panel-header-actions">
+        <span class="badge" id="inc-count">0</span>
+      </div>
+    </div>
+
+    <div class="right-panel-body" id="inc-list">
+      <div class="inc-empty">No hay eventos Kafka activos.</div>
+    </div>
+  </aside>
+
+  <div id="info-card" class="info-card hidden">
+    <div class="info-card-header tipo-camion">
+      <h3 id="info-card-title">Info</h3>
+      <button id="info-card-close" class="info-card-close" type="button" aria-label="Cerrar">x</button>
+    </div>
+    <div id="info-card-body" class="info-card-body"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/app_kafka.js"></script>
+</body>
+
+</html>

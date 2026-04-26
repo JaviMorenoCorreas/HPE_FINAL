@@ -1,0 +1,11 @@
+incidencia_id,lat,lon,tipo,prioridad,estado,descripcion,timestamp
+INC-001,40.4168,-3.7038,Incendio urbano,Alta,Activa,Incendio en vivienda con posible atrapado,2026-02-20T10:15:00Z
+INC-002,40.4299,-3.6883,Accidente de tráfico,Media,En curso,Colisión entre dos turismos en vía principal,2026-02-20T10:32:00Z
+INC-003,40.4086,-3.6922,Rescate,Alta,Activa,Persona atrapada en ascensor,2026-02-20T10:45:00Z
+INC-004,40.3499,-3.8280,Incendio forestal,Alta,Activa,Conato de incendio en zona forestal,2026-02-20T11:05:00Z
+INC-005,40.3310,-3.7685,Accidente industrial,Media,Controlada,Fuga leve de gas en nave industrial,2026-02-20T11:18:00Z
+INC-006,40.4531,-3.4789,Accidente de tráfico,Baja,Resuelta,Salida de vía sin heridos,2026-02-20T11:30:00Z
+INC-007,40.5113,-3.6717,Incendio urbano,Media,En curso,Fuego en contenedor con propagación a fachada,2026-02-20T11:42:00Z
+INC-008,40.6057,-3.7122,Rescate,Baja,Resuelta,Auxilio a senderista lesionado,2026-02-20T11:55:00Z
+INC-009,40.2837,-3.8074,Accidente de tráfico,Alta,Activa,Colisión múltiple en autovía,2026-02-20T12:10:00Z
+INC-010,40.4894,-3.3641,Incendio agrícola,Media,En curso,Quema descontrolada en campo agrícola,2026-02-20T12:25:00Z

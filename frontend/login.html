@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>NEXORA – Inicio de sesión</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/login.css">
+</head>
+
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-brand">
+        <span class="dot"></span>
+        <div>
+          <div class="login-title">NEXORA</div>
+          <div class="login-subtitle">Intelligent Emergency Operations Platform</div>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <label class="login-label" for="login-password">Contraseña</label>
+        <input id="login-password" class="login-input" type="password" autocomplete="current-password" placeholder="Introduce la contraseña">
+
+        <div id="login-error" class="login-error hidden">
+          Contraseña incorrecta. Usa operador o visualizador.
+        </div>
+
+        <button class="btn-primary login-button" type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+##############################################################################
+# Aruba Island Event Manager – Team API Evaluation Contract v2.0
+#
+# Evaluation levels
+#   BASE     – /health · /vehicles/status · /ask
+#   VEHICLES – /vehicles · /vehicles/{id}
+#   WEATHER  – /weather-stations · /weather-stations/{id}/reading
+#
+# General rules
+#   • Extra fields in any response are ALWAYS ALLOWED and ignored by the runner.
+#   • `type` and `status` for vehicles are FREE-FORM strings you define.
+#   • /ask has a relaxed timeout of 60 seconds to allow LLM inference.
+##############################################################################
+
+openapi: "3.0.3"
+
+info:
+  title: Aruba Team Fleet API – Evaluation Contract
+  version: "2.0.1"
+  description: |
+    REST contract each hackathon team must implement.  
+    The evaluation runner will probe these endpoints and score submissions.
+
+    ## Evaluation levels
+
+    | Level        | Required endpoints                                    | Timeout  |
+    |--------------|-------------------------------------------------------|----------|
+    | **base**     | `GET /health` · `GET /vehicles/status` · `GET /ask`   | 5 s      |
+    | **vehicles** | `GET /vehicles` · `GET /vehicles/{id}`                | 10 s     |
+    | **weather**  | `GET /weather-stations` · `GET /weather-stations/{id}/reading` | 10 s |
+
+    > **`/ask` timeout is 60 seconds.** The evaluator will wait up to one minute
+    > to allow real-time system aggregation or LLM inference.
+
+servers:
+  - url: "{teamBaseUrl}"
+    variables:
+      teamBaseUrl:
+        default: "http://localhost:8080"
+        description: Replace with your team's assigned IP and port.
+
+tags:
+  - name: base
+    description: |
+      **Minimum viable** – must be implemented for any score.  
+      Covers liveness, fleet summary, and the universal `/ask` query endpoint.
+  - name: vehicles
+    description: |
+      **Vehicle fleet** – individual vehicle listing, filtering, and detail.
+  - name: weather
+    description: |
+      **Weather infrastructure** – station listing and real-time sensor readings.
+
+paths:
+
+  # ─── BASE ─────────────────────────────────────────────────────────────────
+
+  /health:
+    get:
+      operationId: healthCheck
+      summary: Liveness probe
+      tags: [base]
+      description: Quick ping to verify the service is alive and reachable.
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example:
+                status: ok
+
+  /vehicles/status:
+    get:
+      operationId: vehicleStatusSummary
+      summary: Fleet status overview
+      tags: [base]
+      description: |
+        Aggregated counts so the control room can see at a glance
+        how many vehicles of each type are in each status.
+      responses:
+        "200":
+          description: Vehicle count breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehicleStatusSummary"
+              example:
+                total: 20
+                by_type:
+                  police: 12
+                  ambulance: 5
+                  firetruck: 3
+                by_status:
+                  on_patrol: 8
+                  idle: 7
+                  en_route: 3
+                  out_of_service: 2
+
+  /ask:
+    get:
+      operationId: naturalLanguageQuery
+      summary: Ask a free-text question about the live system
+      tags: [base]
+      description: |
+        Ask any natural-language question about the team's real-time data.
+        The implementation may answer using live vehicle positions, active events,
+        weather readings, or any other context available to the system.
+
+        **Examples of valid questions:**
+        - *"How many vehicles are currently on patrol?"*
+        - *"Is there an active incident near Palm Beach?"*
+        - *"What is the average fuel level across the fleet?"*
+        - *"Which vehicles are low on fuel?"*
+        - *"What's the current wind speed at the airport station?"*
+        - *"How many ambulances are en route right now?"*
+
+        **Timeout: 60 seconds** – the evaluator waits up to 1 minute,
+        allowing time for LLM inference or real-time aggregation.
+
+        Extra fields in the response are accepted and encouraged.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Free-text question to answer
+          schema:
+            type: string
+            minLength: 3
+          example: "How many police vehicles are on patrol right now?"
+      responses:
+        "200":
+          description: Answer to the question
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskResponse"
+              example:
+                answer: "There are 3 police vehicles actively on patrol."
+                confidence: 0.95
+                data:
+                  count: 3
+                  type: police
+
+  # ─── VEHICLES ─────────────────────────────────────────────────────────────
+
+  /vehicles:
+    get:
+      operationId: listVehicles
+      summary: List vehicles with optional filters
+      tags: [vehicles]
+      description: |
+        Returns all vehicles in the team's assigned zone.
+        Both `type` and `status` filters are optional and can be combined.
+      parameters:
+        - name: type
+          in: query
+          required: false
+          description: "Filter by vehicle type (e.g. `police`, `ambulance`)"
+          schema:
+            type: string
+          example: police
+        - name: status
+          in: query
+          required: false
+          description: "Filter by operational status (e.g. `on_patrol`, `idle`)"
+          schema:
+            type: string
+          example: on_patrol
+      responses:
+        "200":
+          description: Filtered list of vehicles
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vehicles]
+                properties:
+                  vehicles:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Vehicle"
+
+  /vehicles/{vehicleId}:
+    get:
+      operationId: getVehicle
+      summary: Full detail for a single vehicle
+      tags: [vehicles]
+      parameters:
+        - name: vehicleId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: v42
+      responses:
+        "200":
+          description: Vehicle detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+        "404":
+          description: Vehicle not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── WEATHER ──────────────────────────────────────────────────────────────
+
+  /weather-stations:
+    get:
+      operationId: listWeatherStations
+      summary: List weather stations in the team's zone
+      tags: [weather]
+      responses:
+        "200":
+          description: Array of weather stations
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [stations]
+                properties:
+                  stations:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/WeatherStation"
+
+  /weather-stations/{stationId}/reading:
+    get:
+      operationId: getWeatherReading
+      summary: Latest weather reading for a station
+      tags: [weather]
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: st-airport
+      responses:
+        "200":
+          description: Latest sensor reading
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherReading"
+              example:
+                temperature: 28.5
+                humidity: 72.0
+                wind_speed: 15.4
+                timestamp: "2026-04-11T14:30:00Z"
+        "404":
+          description: Station not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+# ─── SCHEMAS ──────────────────────────────────────────────────────────────────
+
+components:
+  schemas:
+
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+          description: Must be the literal string "ok"
+
+    AskResponse:
+      type: object
+      required: [answer]
+      description: |
+        Response to a natural-language query.  
+        `confidence` and `data` are optional but encouraged.  
+        Any additional fields are accepted.
+      properties:
+        answer:
+          type: string
+          description: Human-readable answer to the question
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Optional confidence score (0 = uncertain, 1 = certain)
+        metadata:
+          description: Optional structured data backing the answer
+          oneOf:
+            - type: object
+              additionalProperties: true
+
+    Vehicle:
+      type: object
+      required: [id, type, status, latitude, longitude, fuel_level]
+      description: |
+        A vehicle in the team's assigned zone.  
+        Extra fields beyond the required set are always allowed.
+      properties:
+        id:
+          type: string
+          description: Unique vehicle identifier
+        type:
+          type: string
+          description: "Free-form type (e.g. police, ambulance, firetruck, coast_guard)"
+        status:
+          type: string
+          description: "Free-form status (e.g. on_patrol, idle, en_route, out_of_service)"
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        fuel_level:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Fuel or charge level as a fraction 0–1
+        speed_kmh:
+          type: number
+        last_updated:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Any extra free-form fields
+
+    VehicleStatusSummary:
+      type: object
+      required: [total, by_type, by_status]
+      properties:
+        total:
+          type: integer
+          minimum: 0
+        by_type:
+          type: object
+          additionalProperties:
+            type: integer
+          description: Vehicle count per type key
+        by_status:
+          type: object
+          additionalProperties:
+            type: integer
+          description: Vehicle count per status key
+
+    WeatherStation:
+      type: object
+      required: [id, name, latitude, longitude]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+    WeatherReading:
+      type: object
+      required: [temperature, humidity, wind_speed, timestamp]
+      properties:
+        temperature:
+          type: number
+          description: Temperature in Celsius
+        humidity:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: Relative humidity (%)
+        wind_speed:
+          type: number
+          minimum: 0
+          description: Wind speed in km/h
+        timestamp:
+          type: string
+          format: date-time
+          description: ISO-8601 timestamp of the reading
+
+    ErrorResponse:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+          description: Human-readable error description

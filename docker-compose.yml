@@ -1,0 +1,35 @@
+services:
+  osrm:
+    image: osrm/osrm-backend
+    container_name: osrm-madrid
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./osrm:/data
+    command: osrm-routed --algorithm mld /data/madrid-latest.osrm
+
+  backend:
+    image: python:3.11-slim
+    container_name: nexora-backend
+    working_dir: /app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      OSRM_URL: http://osrm:5000
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    depends_on:
+      - osrm
+
+  frontend:
+    image: nginx:alpine
+    container_name: nexora-frontend
+    ports:
+      - "5500:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - backend

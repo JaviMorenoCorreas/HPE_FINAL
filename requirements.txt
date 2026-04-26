@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+requests
+pandas
+websockets
+sentence-transformers
+torch
+scikit-learn

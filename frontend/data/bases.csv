@@ -1,0 +1,14 @@
+﻿base_id,nombre,lat,lon,direccion,capacidad
+B1,Parque de Bomberos 01. Chamberí,40.44022117656201,-3.7008188436972183,"Calle Santa Engracia, 118, 28003 Madrid",3
+B2,Parque de Bomberos 02. Salamanca,40.42851068346943,-3.667110358891228,"Calle Rufino Blanco, 2, 28028 Madrid",2
+B3,Parque de Bomberos 03. Centro,40.406979862465434,-3.7122827517211396,"Ronda de Segovia, 95, 28005 Madrid",3
+B4,Parque de Bomberos 04. Tetuán,40.47073638501196,-3.696051732686216,"Calle Emilia, 40, 28029 Madrid",3
+B5,Parque de Bomberos 05. Usera,40.3920312875048,-3.706823031743194,"Paseo de Santa María de la Cabeza, 95, 28026 Madrid",3
+B6,Parque de Bomberos 06. Centro,40.42673583114157,-3.7065496222694208,"Calle San Bernardo, 68, 28015 Madrid",2
+B7,Parque de Bomberos 07. San Blas,40.42832883917418,-3.6154373664644375,"Avenida de Hellín, 52, 28037 Madrid",2
+B8,Parque de Bomberos 08. Puente de Vallecas,40.39461731837056,-3.6531308970881393,"Calle Pío Felipe, 24, 28038 Madrid",2
+B9,Parque de Bomberos 09. Fuencarral - El Pardo,40.48008388609038,-3.699664083422411,"Avenida de Monforte de Lemos, 20, 28029 Madrid",2
+B10,Parque de Bomberos 10. Villaverde,40.33986735099649,-3.70700829179349,"Calle San Norberto, 54, 28021 Madrid",2
+B11,Parque de Bomberos 11. Hortaleza,40.47409889540651,-3.665083966588485,"Calle Mesena, 146, 28033 Madrid",2
+B12,Parque de Bomberos 12. Latina,40.38798474057904,-3.7650894764871374,"Avenida de los Poblados, 48, 28044 Madrid",2
+B13,Parque de Bomberos 13. Vicálvaro,40.39121099231847,-3.589642922477532,"Calle Las Santeras, 39, 28052 Madrid",2

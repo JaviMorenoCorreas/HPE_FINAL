@@ -1,0 +1,394 @@
+{
+    "vehicles": [
+        {
+            "id": "FIRE-C-01",
+            "type": "fire_combustion",
+            "service": "fire",
+            "base_id": "Brandweer San Nicolas",
+            "status": "idle",
+            "latitude": 12.435469,
+            "longitude": -69.911557,
+            "fuel_level": 1
+        },
+        {
+            "id": "FIRE-E-01",
+            "type": "fire_electric",
+            "service": "fire",
+            "base_id": "Brandweer San Nicolas",
+            "status": "idle",
+            "latitude": 12.435469,
+            "longitude": -69.911557,
+            "battery_level": 1
+        },
+        {
+            "id": "FIRE-C-02",
+            "type": "fire_combustion",
+            "service": "fire",
+            "base_id": "Brandweer Tanki Flip",
+            "status": "idle",
+            "latitude": 12.545097,
+            "longitude": -70.032103,
+            "fuel_level": 1
+        },
+        {
+            "id": "FIRE-E-02",
+            "type": "fire_electric",
+            "service": "fire",
+            "base_id": "Brandweer Tanki Flip",
+            "status": "idle",
+            "latitude": 12.545097,
+            "longitude": -70.032103,
+            "battery_level": 1
+        },
+        {
+            "id": "FIRE-C-03",
+            "type": "fire_combustion",
+            "service": "fire",
+            "base_id": "Fire Station (12.5045, -70.0146)",
+            "status": "idle",
+            "latitude": 12.504548,
+            "longitude": -70.014572,
+            "fuel_level": 1
+        },
+        {
+            "id": "FIRE-E-03",
+            "type": "fire_electric",
+            "service": "fire",
+            "base_id": "Fire Station (12.5045, -70.0146)",
+            "status": "idle",
+            "latitude": 12.504548,
+            "longitude": -70.014572,
+            "battery_level": 1
+        },
+        {
+            "id": "FIRE-C-04",
+            "type": "fire_combustion",
+            "service": "fire",
+            "base_id": "Brandweer Tanki Flip",
+            "status": "idle",
+            "latitude": 12.545097,
+            "longitude": -70.032103,
+            "fuel_level": 1
+        },
+        {
+            "id": "FIRE-E-04",
+            "type": "fire_electric",
+            "service": "fire",
+            "base_id": "Brandweer San Nicolas",
+            "status": "idle",
+            "latitude": 12.435469,
+            "longitude": -69.911557,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-01",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Korps Politie Aruba - San Nicolaas",
+            "status": "idle",
+            "latitude": 12.435707,
+            "longitude": -69.911256,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-01",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Korps Politie Aruba - San Nicolaas",
+            "status": "idle",
+            "latitude": 12.435707,
+            "longitude": -69.911256,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-02",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.5185, -70.0337)",
+            "status": "idle",
+            "latitude": 12.518464,
+            "longitude": -70.033692,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-02",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Police (12.5185, -70.0337)",
+            "status": "idle",
+            "latitude": 12.518464,
+            "longitude": -70.033692,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-03",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.5185, -70.0337)",
+            "status": "idle",
+            "latitude": 12.518464,
+            "longitude": -70.033692,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-C-04",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Warda di Polis Noord",
+            "status": "idle",
+            "latitude": 12.552726,
+            "longitude": -70.029659,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-03",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Warda di Polis Noord",
+            "status": "idle",
+            "latitude": 12.552726,
+            "longitude": -70.029659,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-05",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.5635, -70.0318)",
+            "status": "idle",
+            "latitude": 12.563541,
+            "longitude": -70.031751,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-04",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Police (12.5635, -70.0318)",
+            "status": "idle",
+            "latitude": 12.563541,
+            "longitude": -70.031751,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-06",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.5653, -70.0506)",
+            "status": "idle",
+            "latitude": 12.565289,
+            "longitude": -70.050605,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-05",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Police (12.5653, -70.0506)",
+            "status": "idle",
+            "latitude": 12.565289,
+            "longitude": -70.050605,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-07",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.4996, -69.9779)",
+            "status": "idle",
+            "latitude": 12.499623,
+            "longitude": -69.977923,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-06",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Police (12.4996, -69.9779)",
+            "status": "idle",
+            "latitude": 12.499623,
+            "longitude": -69.977923,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-08",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.5229, -70.0406)",
+            "status": "idle",
+            "latitude": 12.522893,
+            "longitude": -70.040572,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-07",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Police (12.5229, -70.0406)",
+            "status": "idle",
+            "latitude": 12.522893,
+            "longitude": -70.040572,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-09",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Jeugd en Zende Politie",
+            "status": "idle",
+            "latitude": 12.47643,
+            "longitude": -69.977613,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-08",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Jeugd en Zende Politie",
+            "status": "idle",
+            "latitude": 12.47643,
+            "longitude": -69.977613,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-10",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Bureau Rijbewijzen Aruba",
+            "status": "idle",
+            "latitude": 12.513022,
+            "longitude": -69.981677,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-09",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Bureau Rijbewijzen Aruba",
+            "status": "idle",
+            "latitude": 12.513022,
+            "longitude": -69.981677,
+            "battery_level": 1
+        },
+        {
+            "id": "POL-C-11",
+            "type": "police_combustion",
+            "service": "police",
+            "base_id": "Police (12.4997, -69.9779)",
+            "status": "idle",
+            "latitude": 12.499714,
+            "longitude": -69.977918,
+            "fuel_level": 1
+        },
+        {
+            "id": "POL-E-10",
+            "type": "police_electric",
+            "service": "police",
+            "base_id": "Police (12.4997, -69.9779)",
+            "status": "idle",
+            "latitude": 12.499714,
+            "longitude": -69.977918,
+            "battery_level": 1
+        },
+        {
+            "id": "AMB-C-01",
+            "type": "ambulance_combustion",
+            "service": "ambulance",
+            "base_id": "Dr. Horacio Oduber Hospital",
+            "status": "idle",
+            "latitude": 12.542504,
+            "longitude": -70.058602,
+            "fuel_level": 1
+        },
+        {
+            "id": "AMB-E-01",
+            "type": "ambulance_electric",
+            "service": "ambulance",
+            "base_id": "Dr. Horacio Oduber Hospital",
+            "status": "idle",
+            "latitude": 12.542504,
+            "longitude": -70.058602,
+            "battery_level": 1
+        },
+        {
+            "id": "AMB-C-02",
+            "type": "ambulance_combustion",
+            "service": "ambulance",
+            "base_id": "Dr. Horacio Oduber Hospital",
+            "status": "idle",
+            "latitude": 12.542504,
+            "longitude": -70.058602,
+            "fuel_level": 1
+        },
+        {
+            "id": "AMB-C-03",
+            "type": "ambulance_combustion",
+            "service": "ambulance",
+            "base_id": "IMSAN Dr. Rudy Engelbrecht Medical Center",
+            "status": "idle",
+            "latitude": 12.439397,
+            "longitude": -69.915925,
+            "fuel_level": 1
+        },
+        {
+            "id": "AMB-E-02",
+            "type": "ambulance_electric",
+            "service": "ambulance",
+            "base_id": "IMSAN Dr. Rudy Engelbrecht Medical Center",
+            "status": "idle",
+            "latitude": 12.439397,
+            "longitude": -69.915925,
+            "battery_level": 1
+        },
+        {
+            "id": "AMB-C-04",
+            "type": "ambulance_combustion",
+            "service": "ambulance",
+            "base_id": "Respaldo Dr Kingsale",
+            "status": "idle",
+            "latitude": 12.543418,
+            "longitude": -70.058194,
+            "fuel_level": 1
+        },
+        {
+            "id": "AMB-E-03",
+            "type": "ambulance_electric",
+            "service": "ambulance",
+            "base_id": "Respaldo Dr Kingsale",
+            "status": "idle",
+            "latitude": 12.543418,
+            "longitude": -70.058194,
+            "battery_level": 1
+        },
+        {
+            "id": "AMB-C-05",
+            "type": "ambulance_combustion",
+            "service": "ambulance",
+            "base_id": "Ambulance Wayaca",
+            "status": "idle",
+            "latitude": 12.503129,
+            "longitude": -70.00271,
+            "fuel_level": 1
+        },
+        {
+            "id": "AMB-E-04",
+            "type": "ambulance_electric",
+            "service": "ambulance",
+            "base_id": "Ambulance Wayaca",
+            "status": "idle",
+            "latitude": 12.503129,
+            "longitude": -70.00271,
+            "battery_level": 1
+        },
+        {
+            "id": "HELI-01",
+            "type": "helicopter",
+            "service": "emergency",
+            "base_id": "Helipad",
+            "status": "idle",
+            "latitude": 12.499751,
+            "longitude": -70.01493,
+            "fuel_level": 1
+        }
+    ]
+}

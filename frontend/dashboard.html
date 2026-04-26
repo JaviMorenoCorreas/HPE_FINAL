@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>NEXORA – Operations Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <link rel="stylesheet" href="./assets/dashboard.css?v=999">
+
+  <script src="assets/auth.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>NEXORA</span>
+      <span class="brand-sub">Operations Control<span id="role-label"></span></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn-ghost" onclick="goMap()">Mapa</button>
+      <button class="btn-ghost" onclick="goSecurity()">Seguridad</button>
+      <button class="btn-ghost" onclick="goLogin()">Inicio de sesión</button>
+      <button class="btn-ghost" onclick="window.location.href='../kafka/frontend/mapa_kafka.html'">
+        Mapa Kafka
+      </button>
+    </div>
+  </div>
+
+  <div class="dash-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Filtros">
+      <div class="sidebar-title">Filtros</div>
+
+      <div class="filter-block">
+        <label class="filter-label" for="f-search">Buscar camión</label>
+        <input id="f-search" class="filter-input" type="text" placeholder="Ej: C14">
+      </div>
+
+      <div class="filter-block">
+        <label class="filter-label" for="f-base">Base</label>
+        <select id="f-base" class="filter-select">
+          <option value="">Todas</option>
+        </select>
+      </div>
+
+      <div class="filter-block">
+        <label class="filter-label" for="f-estado">Estado</label>
+        <select id="f-estado" class="filter-select">
+          <option value="">Todos</option>
+          <option value="libre">Libre</option>
+          <option value="ocupado">Ocupado</option>
+        </select>
+      </div>
+
+      <div class="filter-block">
+        <label class="filter-label" for="f-tipo">Tipo</label>
+        <select id="f-tipo" class="filter-select">
+          <option value="">Todos</option>
+        </select>
+      </div>
+
+      <div class="filter-block">
+        <label class="filter-label" for="f-fuel-min">Combustible mínimo</label>
+        <input id="f-fuel-min" class="filter-range" type="range" min="0" max="100" value="0">
+        <div class="filter-hint"><span id="f-fuel-min-val">0</span>% o más</div>
+      </div>
+
+      <div class="filter-block">
+        <label class="filter-label" for="f-water-min">Agua mínima</label>
+        <input id="f-water-min" class="filter-range" type="range" min="0" max="3000" value="0" step="50">
+        <div class="filter-hint"><span id="f-water-min-val">0</span> L o más</div>
+      </div>
+
+      <div class="filter-actions">
+        <button id="btn-reset-filters" class="btn-ghost" type="button">Reset</button>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="foot-line">
+          <span class="dot-live"></span>
+          <span>Tiempo real</span>
+        </div>
+        <div class="foot-sub">Actualiza cada ~2s</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-container">
+
+      <!-- KPIs -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-title">Camiones</div>
+          <div id="metric-trucks" class="metric-value">0</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title">Ocupados</div>
+          <div id="metric-busy" class="metric-value">0</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title">Incidencias resueltas</div>
+          <div id="metric-resolved" class="metric-value">0</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title">Combustible medio</div>
+          <div id="metric-fuel" class="metric-value">0%</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title">Agua total</div>
+          <div id="metric-water" class="metric-value">0 L</div>
+        </div>
+      </div>
+
+      <!-- Chart tiempo incidencias -->
+      <div class="chart-card chart-wide">
+        <div class="chart-title">Tiempo de incidencias desde su creación</div>
+        <canvas id="chart-response-time"></canvas>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Flota (filtrada)</div>
+          <canvas id="chart-trucks"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Incidencias (activas)</div>
+          <canvas id="chart-incidents"></canvas>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/dashboard.js"></script>
+</body>
+
+</html>

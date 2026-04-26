@@ -1,0 +1,8 @@
+twin.db
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv*
+.venv/
+/hpe
